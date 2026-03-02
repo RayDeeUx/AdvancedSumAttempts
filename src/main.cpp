@@ -141,7 +141,7 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 				"Together, these levels use at least <ca>{} object{}</c>.{}",
 				attempts, attempts != 1 ? "s" : "", jumps, jumps != 1 ? "s" : "", clicks, clicks != 1 ? "s" : "",
 				levels, levels != 1 ? "s" : "", objects, objects != 1 ? "s" : "",
-				calculateCompletedOnly ? fmt::format("\n\n<co>This information is only based on {} verified level{}.</c>", levels, levels == 1 ? "" : "s") : "";
+				calculateCompletedOnly ? fmt::format("\n\n<co>This information is only based on {} verified level{}.</c>", levels, levels == 1 ? "" : "s") : ""
 			),
 			"Close", nullptr, 420.f,
 			false, 320.f, 1.f);
