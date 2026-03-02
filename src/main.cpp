@@ -281,7 +281,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 	}
 };
 
-#include <alphalaneous.alphas_geode_utils/include/ObjectModify.hpp>
+#include <alphalaneous.alphas_geode_utils/include/NodeModify.h>
 
 #define MODIFY_GLOBED_THREE_LIST_LAYER(ClassName)\
 	struct Fields {\
