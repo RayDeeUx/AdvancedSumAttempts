@@ -211,7 +211,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		btn->setPosition({0.f, 0.f});
 		btn->setID("attempts-sum-button"_spr);
 
-		m_btn = btn;
+		m_fields->m_btn = btn;
 
 		return true;
 	}
