@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.advancedsumattempts",
 	"name": "AdvancedSumAttempts",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "RayDeeUx",
 	"description": "Show total attempts counts for levels shown on screen, including gauntlets and level lists.",
 	"repository": "https://github.com/RayDeeUx/AdvancedSumAttempts",
@@ -22,10 +22,7 @@
 	},
 	"dependencies": {
 		"geode.node-ids": ">=1.22.0",
-		"alphalaneous.alphas_geode_utils": {
-			"version": ">=1.2.1",
-			"required": true
-		}
+		"alphalaneous.alphas_geode_utils": ">=1.2.1"
 	},
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
