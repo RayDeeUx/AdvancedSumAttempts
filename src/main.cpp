@@ -240,6 +240,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		fooBar->setZOrder(fooBar->getZOrder() - 1);
 	}
 	void onAttemptSum(CCObject* sender) {
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }\
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::LevelBrowser, m_searchObject);
 	}
 	void attemptSumScheduler(float dt) {
@@ -280,6 +281,7 @@ class $modify(MyLevelListLayer, LevelListLayer) {
 		return true;
 	}
 	void onAttemptSum(CCObject* sender) {
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }\
 		if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) return;
 		findSumAndDisplay(m_list->m_listView->m_tableView->m_cellArray, ArrayType::LevelList, nullptr);
 	}
@@ -324,14 +326,15 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		return true;
 	}
 	void onAttemptSum(CCObject* sender) {
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::Gauntlet, nullptr);
 	}
 	void attemptSumScheduler(float dt) {
 		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time += dt;
 		if (m_fields->m_time < 1.f) return;
-		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
 		if (!m_levels) { m_fields->m_time = 0.f; return; }
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time = 0.f;
 		findSumAndDisplay(m_levels, ArrayType::Gauntlet, nullptr, true);
 		m_fields->m_btn->unselected();
@@ -347,6 +350,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		float m_time = 0.f;\
 	};\
 	void onAttemptSum(CCObject* sender) {\
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }\
 		auto fields = m_fields.self();\
 		if (!fields || !fields->m_danksGJListLayerLevls || !fields->m_danksGJListLayerLevls->getChildren()) return;\
 		findSumAndDisplay(fields->m_danksGJListLayerLevls->getChildren(), ArrayType::GlobedThree, nullptr);\
@@ -404,6 +408,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		float m_time = 0.f;\
 	};\
 	void onAttemptSum(CCObject* sender) {\
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
 		auto fields = m_fields.self();\
 		if (!fields || !fields->m_danksGJListLayerLevls) return;\
 		if (!fields->m_danksGJListLayerLevls->m_listView || !fields->m_danksGJListLayerLevls->m_listView->m_tableView || !fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray) return;\
