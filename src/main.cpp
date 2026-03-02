@@ -248,7 +248,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::LevelBrowser, m_searchObject);
 	}
 	void attemptSumScheduler(float dt) {
-		if (!m_fields->m_btn || !m_fields->m_btn->isEnabled() || !m_fields->m_btn->isSelected()) return;
+		if (!m_fields->m_btn || !m_fields->m_btn->isEnabled() || !m_fields->m_btn->isSelected()) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time += dt;
 		if (m_fields->m_time < 1.f) return;
 		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
@@ -290,7 +290,7 @@ class $modify(MyLevelListLayer, LevelListLayer) {
 		findSumAndDisplay(m_list->m_listView->m_tableView->m_cellArray, ArrayType::LevelList, nullptr);
 	}
 	void attemptSumScheduler(float dt) {
-		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) return;
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time += dt;
 		if (m_fields->m_time < 1.f) return;
 		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
@@ -334,7 +334,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::Gauntlet, nullptr);
 	}
 	void attemptSumScheduler(float dt) {
-		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) return;
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time += dt;
 		if (m_fields->m_time < 1.f) return;
 		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
@@ -360,11 +360,12 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		findSumAndDisplay(fields->m_danksGJListLayerLevls->getChildren(), ArrayType::GlobedThree, nullptr);\
 	}\
 	void attemptSumScheduler(float dt) {\
-		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) return;\
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) { m_fields->m_time = 0.f; return; }\
 		m_fields->m_time += dt;\
 		if (m_fields->m_time < 1.f) return;\
-		if (!m_fields->m_danksGJListLayerLevls || !m_fields->m_danksGJListLayerLevls->getChildren()) return;\
+		if (!m_fields->m_danksGJListLayerLevls || !m_fields->m_danksGJListLayerLevls->getChildren()) { m_fields->m_time = 0.f; return; }\
 		findSumAndDisplay(m_fields->m_danksGJListLayerLevls->getChildren(), ArrayType::GlobedThree, nullptr, true);\
+		m_fields->m_time = 0.f;\
 		m_fields->m_btn->setEnabled(false);\
 		m_fields->m_btn->setEnabled(true);\
 	}\
