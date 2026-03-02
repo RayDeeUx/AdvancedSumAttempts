@@ -25,6 +25,8 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		// prevent cheating, i guess
 		FLAlertLayer* aler = FLAlertLayer::create("SIKE!", "You're not getting any hints from here, bucko.", "I Understand");
 		aler->m_noElasticity = true;
+		aler->setTag(20260301);
+		aler->setUserObject("advanced-sum-popup"_spr, CCBool::create(true));
 		aler->show();
 		return;
 	}
@@ -124,6 +126,8 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 	if (levels == 0) {
 		FLAlertLayer* nothing = FLAlertLayer::create("AdvancedSumAttempts", fmt::format("<cy>No info available!</c>\n\n<co>Try downloading {} more level{}, then check back again!</c>", array->count(), array->count() != 1 ? "s" : ""), "OK");
 		nothing->m_noElasticity = true;
+		nothing->setTag(20260301);
+		nothing->setUserObject("advanced-sum-popup"_spr, CCBool::create(true));
 		nothing->show();
 		return;
 	}
@@ -134,13 +138,16 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 			"AdvancedSumAttempts",
 			fmt::format(
 				"You have <co>{} attempt{}</c>, <cc>{} jump{}</c>, and <cd>{} click{}</c> across <cb>{} level{}</c>.\n\n"
-				"Together, these levels use at least <ca>{} object{}</c>.",
+				"Together, these levels use at least <ca>{} object{}</c>.{}",
 				attempts, attempts != 1 ? "s" : "", jumps, jumps != 1 ? "s" : "", clicks, clicks != 1 ? "s" : "",
-				levels, levels != 1 ? "s" : "", objects, objects != 1 ? "s" : ""
+				levels, levels != 1 ? "s" : "", objects, objects != 1 ? "s" : "",
+				calculateCompletedOnly ? fmt::format("\n\n<co>This information is only based on {} verified level{}.</c>", levels, levels == 1 ? "" : "s") : "";
 			),
 			"Close", nullptr, 420.f,
 			false, 320.f, 1.f);
 		alertEditor->m_noElasticity = true;
+		alertEditor->setTag(20260301);
+		alertEditor->setUserObject("advanced-sum-popup"_spr, CCBool::create(true));
 		alertEditor->show();
 		return;
 	}
