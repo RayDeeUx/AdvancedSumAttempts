@@ -395,6 +395,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		newMenu->addChild(btn);\
 		this->addChild(newMenu);\
 		btn->setPosition({0.f, 0.f});\
+		fields->m_btn = btn;\
 		btn->setID("attempts-sum-button"_spr);\
 		newMenu->setID("attempts-sum-menu"_spr);\
 		this->schedule(schedule_selector(ClassName::attemptSumScheduler), .1f);\
@@ -455,6 +456,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		newMenu->setPosition({topBorder->getPositionX() - 104.f, topBorder->getPositionY() + 52.f});\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
 		newMenu->addChild(btn);\
+		fields->m_btn = btn;\
 		btn->setPosition({0.f, 0.f});\
 		btn->setID("attempts-sum-button"_spr);\
 		this->schedule(schedule_selector(ClassName::attemptSumScheduler), .1f);\
