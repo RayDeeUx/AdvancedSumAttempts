@@ -153,7 +153,7 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		maxTimestamps = tempTimestamp;
 	}
 
-	const std::string& warning = levels != array->count() ? fmt::format("\n\n<co>This information is incomplete. Try downloading {} more level{}, then check back later!</c>", (array->count() - levels), (array->count() - levels > 1) ? "s" : "") : "";
+	const std::string& warning = levels != array->count() ? calculateCompletedOnly ? "<co>This information is only based on levels you've completed. To view this information for all available levels, press and release the button instead of pressing and holding.</c>" : fmt::format("\n\n<co>This information is incomplete. Try downloading {} more level{}, then check back later!</c>", (array->count() - levels), (array->count() - levels > 1) ? "s" : "") : "";
 	const std::string& timestampsString = (timestamps == minTimestamps && timestamps == maxTimestamps && minTimestamps == maxTimestamps) ? fmt::format("It will take at least <cy>{} second{}</c> to beat the <cb>{} level{}</c> available.", timestamps / 240, timestamps / 240 != 1 ? "s" : "", levels, levels != 1 ? "s" : "") : fmt::format("It will take somewhere between <cg>{} second{}</c> and <cr>{} second{}</c>{} (calculated <cy>{} second{}</c>) to beat the <cb>{} level{}</c> available.{}{}", minTimestamps / 240, minTimestamps / 240 != 1 ? "s" : "", maxTimestamps / 240, maxTimestamps / 240 != 1 ? "s" : "", foundXL ? "<c_>*</c>" : "", timestamps / 240, timestamps / 240 != 1 ? "s" : "", levels, levels != 1 ? "s" : "", foundXL ? " <c_>(Perhaps even longer, with XL levels.)</c>" : "", timestamps < 1 && levels == array->count() ? "\n\n(This estimate is <c_>VERY</c> rough, as none of these levels have a known level duration. Try viewing the levels individually using the BetterInfo mod, if you have it.)" : "");
 
 	FLAlertLayer* alert = FLAlertLayer::create(
@@ -162,14 +162,14 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		fmt::format(
 			"You have <co>{} attempt{}</c>, <cc>{} jump{}</c>, "
 			"<cd>{} click{}</c>, <cs>{} collected star{}</c>, "
-			"and <cj>{} collected moon{}</c> across <cb>{} available level{}</c>,\n"
+			"and <cj>{} collected moon{}</c> across <cb>{} available{} level{}</c>,\n"
 			"of which <cg>{} are completed</c> and <cf>{} total on screen</c>.\n\n"
 			"Together, these <cb>*available* levels</c> use at least <ca>{} object{}</c> "
 			"and can give you <cs>{} star{}</c> and <cj>{} moon{}</c> (<cl>{} orb{}</c>).\n\n"
 			"{}{}",
 			attempts, attempts != 1 ? "s" : "", jumps, jumps != 1 ? "s" : "",
 			clicks, clicks != 1 ? "s" : "", awardedStars, awardedStars != 1 ? "s" : "", awardedMoons, awardedMoons != 1 ? "s" : "",
-			levels, levels != 1 ? "s" : "", completed, array->count(),
+			levels, calculateCompletedOnly ? " AND completed" : "", levels != 1 ? "s" : "", completed, array->count(),
 			objects, objects != 1 ? "s" : "",
 			stars, stars != 1 ? "s" : "", moons, moons != 1 ? "s" : "", orbs, orbs != 1 ? "s" : "",
 			timestampsString, warning
