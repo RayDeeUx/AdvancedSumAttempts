@@ -213,6 +213,8 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		m_fields->m_btn = btn;
 
+		this->schedule(schedule_selector(MyLevelBrowserLayer::attemptSumScheduler), .1f);
+
 		return true;
 	}
 	void setupLevelBrowser(cocos2d::CCArray* items) {
@@ -234,13 +236,6 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		m_fields->m_time = 0.f;
 
-		if (!fooBar->isVisible()) {
-			this->unschedule(schedule_selector(MyLevelBrowserLayer::attemptSumScheduler));
-			return;
-		}
-
-		this->schedule(schedule_selector(MyLevelBrowserLayer::attemptSumScheduler), .1f);
-
 		fooBar->setZOrder(fooBar->getZOrder() + 1);
 		fooBar->setZOrder(fooBar->getZOrder() - 1);
 	}
@@ -255,8 +250,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		if (!m_levels) { m_fields->m_time = 0.f; return; }
 		findSumAndDisplay(m_levels, ArrayType::LevelBrowser, m_searchObject, true);
 		m_fields->m_time = 0.f;
-		m_fields->m_btn->setEnabled(false);
-		m_fields->m_btn->setEnabled(true);
+		m_fields->m_btn->unselected();
 	}
 };
 
@@ -297,8 +291,7 @@ class $modify(MyLevelListLayer, LevelListLayer) {
 		if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time = 0.f;
 		findSumAndDisplay(m_list->m_listView->m_tableView->m_cellArray, ArrayType::LevelList, nullptr, true);
-		m_fields->m_btn->setEnabled(false);
-		m_fields->m_btn->setEnabled(true);
+		m_fields->m_btn->unselected();
 	}
 };
 
@@ -341,8 +334,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		if (!m_levels) { m_fields->m_time = 0.f; return; }
 		m_fields->m_time = 0.f;
 		findSumAndDisplay(m_levels, ArrayType::Gauntlet, nullptr, true);
-		m_fields->m_btn->setEnabled(false);
-		m_fields->m_btn->setEnabled(true);
+		m_fields->m_btn->unselected();
 	}
 };
 
@@ -366,8 +358,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		if (!m_fields->m_danksGJListLayerLevls || !m_fields->m_danksGJListLayerLevls->getChildren()) { m_fields->m_time = 0.f; return; }\
 		findSumAndDisplay(m_fields->m_danksGJListLayerLevls->getChildren(), ArrayType::GlobedThree, nullptr, true);\
 		m_fields->m_time = 0.f;\
-		m_fields->m_btn->setEnabled(false);\
-		m_fields->m_btn->setEnabled(true);\
+		m_fields->m_btn->unselected();\
 	}\
 	void modify() {\
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return;\
@@ -426,8 +417,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		if (!m_fields->m_danksGJListLayerLevls->m_listView || !m_fields->m_danksGJListLayerLevls->m_listView->m_tableView || !m_fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray) { m_fields->m_time = 0.f; return; }\
 		findSumAndDisplay(m_fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray, ArrayType::Globed, nullptr, true);\
 		m_fields->m_time = 0.f;\
-		m_fields->m_btn->setEnabled(false);\
-		m_fields->m_btn->setEnabled(true);\
+		m_fields->m_btn->unselected();\
 	}\
 	void modify() {\
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return;\
