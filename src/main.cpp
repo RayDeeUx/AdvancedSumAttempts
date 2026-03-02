@@ -153,7 +153,7 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		maxTimestamps = tempTimestamp;
 	}
 
-	const std::string& warning = levels != array->count() ? calculateCompletedOnly ? "<co>This information is only based on levels you've completed. To view this information for all available levels, press and release the button instead of pressing and holding.</c>" : fmt::format("\n\n<co>This information is incomplete. Try downloading {} more level{}, then check back later!</c>", (array->count() - levels), (array->count() - levels > 1) ? "s" : "") : "";
+	const std::string& warning = levels != array->count() ? calculateCompletedOnly ? "\n\n<co>This information is only based on levels you've completed. To view this information for all available levels, press and release the button instead of pressing and holding.</c>" : fmt::format("\n\n<co>This information is incomplete. Try downloading {} more level{}, then check back later!</c>", (array->count() - levels), (array->count() - levels > 1) ? "s" : "") : "";
 	const std::string& timestampsString = (timestamps == minTimestamps && timestamps == maxTimestamps && minTimestamps == maxTimestamps) ? fmt::format("It will take at least <cy>{} second{}</c> to beat the <cb>{} level{}</c> available.", timestamps / 240, timestamps / 240 != 1 ? "s" : "", levels, levels != 1 ? "s" : "") : fmt::format("It will take somewhere between <cg>{} second{}</c> and <cr>{} second{}</c>{} (calculated <cy>{} second{}</c>) to beat the <cb>{} level{}</c> available.{}{}", minTimestamps / 240, minTimestamps / 240 != 1 ? "s" : "", maxTimestamps / 240, maxTimestamps / 240 != 1 ? "s" : "", foundXL ? "<c_>*</c>" : "", timestamps / 240, timestamps / 240 != 1 ? "s" : "", levels, levels != 1 ? "s" : "", foundXL ? " <c_>(Perhaps even longer, with XL levels.)</c>" : "", timestamps < 1 && levels == array->count() ? "\n\n(This estimate is <c_>VERY</c> rough, as none of these levels have a known level duration. Try viewing the levels individually using the BetterInfo mod, if you have it.)" : "");
 
 	FLAlertLayer* alert = FLAlertLayer::create(
@@ -177,7 +177,7 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		"Close", nullptr, 420.f,
 		false, 300.f, (6.f / 7.f));
 	alert->m_noElasticity = true;
-	alert->setTag(20250301);
+	alert->setTag(20260301);
 	alert->setUserObject("advanced-sum-popup"_spr, CCBool::create(true));
 	alert->show();
 }
@@ -240,7 +240,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		fooBar->setZOrder(fooBar->getZOrder() - 1);
 	}
 	void onAttemptSum(CCObject* sender) {
-		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }\
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::LevelBrowser, m_searchObject);
 	}
 	void attemptSumScheduler(float dt) {
@@ -281,7 +281,7 @@ class $modify(MyLevelListLayer, LevelListLayer) {
 		return true;
 	}
 	void onAttemptSum(CCObject* sender) {
-		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }\
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
 		if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) return;
 		findSumAndDisplay(m_list->m_listView->m_tableView->m_cellArray, ArrayType::LevelList, nullptr);
 	}
