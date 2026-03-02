@@ -18,7 +18,7 @@ enum class ArrayType {
 	GlobedThree
 };
 
-void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjso) {
+void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjso, const bool calculateCompletedOnly = false) {
 	if (!Mod::get()->getSettingValue<bool>("enabled")) return log::info("mod softtogle is off");
 	if (!array || (type == ArrayType::LevelBrowser && !gjso)) return log::info("no array or search object");
 	if (CCScene::get() && CCScene::get()->getChildByID("ungeil.higher_or_lower/HLLayer")) {
@@ -65,6 +65,7 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		}
 
 		if (!theLevel || static_cast<std::string>(theLevel->m_levelString).empty()) continue;
+		if (calculateCompletedOnly && theLevel->m_normalPercent.value() < 100) continue;
 
 		attempts += theLevel->m_attempts.value();
 		jumps += theLevel->m_jumps.value();
@@ -176,10 +177,17 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 		"Close", nullptr, 420.f,
 		false, 300.f, (6.f / 7.f));
 	alert->m_noElasticity = true;
+	alert->setTag(20250301);
+	alert->setUserObject("advanced-sum-popup"_spr, CCBool::create(true));
 	alert->show();
 }
 
 class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
+	struct Fields {
+		CCMenuItemSpriteExtra* m_btn = nullptr;
+		float m_time = 0.f;
+	};
+
 	bool init(GJSearchObject* obj) {
 		if (!LevelBrowserLayer::init(obj)) return false;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
@@ -203,6 +211,8 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		btn->setPosition({0.f, 0.f});
 		btn->setID("attempts-sum-button"_spr);
 
+		m_btn = btn;
+
 		return true;
 	}
 	void setupLevelBrowser(cocos2d::CCArray* items) {
@@ -222,7 +232,14 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 			fooBarButton->setEnabled(fooBar->isVisible());
 		}
 
-		if (!fooBar->isVisible()) return;
+		m_fields->m_time = 0.f;
+
+		if (!fooBar->isVisible()) {
+			this->unschedule(schedule_selector(MyLevelBrowserLayer::attemptSumScheduler));
+			return;
+		}
+
+		this->schedule(schedule_selector(MyLevelBrowserLayer::attemptSumScheduler), .1f);
 
 		fooBar->setZOrder(fooBar->getZOrder() + 1);
 		fooBar->setZOrder(fooBar->getZOrder() - 1);
@@ -230,9 +247,25 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 	void onAttemptSum(CCObject* sender) {
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::LevelBrowser, m_searchObject);
 	}
+	void attemptSumScheduler(float dt) {
+		if (!m_fields->m_btn || !m_fields->m_btn->isEnabled() || !m_fields->m_btn->isSelected()) return;
+		m_fields->m_time += dt;
+		if (m_fields->m_time < 1.f) return;
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
+		if (!m_levels) { m_fields->m_time = 0.f; return; }
+		findSumAndDisplay(m_levels, ArrayType::LevelBrowser, m_searchObject, true);
+		m_fields->m_time = 0.f;
+		m_fields->m_btn->setEnabled(false);
+		m_fields->m_btn->setEnabled(true);
+	}
 };
 
 class $modify(MyLevelListLayer, LevelListLayer) {
+	struct Fields {
+		CCMenuItemSpriteExtra* m_btn = nullptr;
+		float m_time = 0.f;
+	};
+
 	bool init(GJLevelList* p0) {
 		if (!LevelListLayer::init(p0)) return false;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
@@ -246,18 +279,35 @@ class $modify(MyLevelListLayer, LevelListLayer) {
 		if (leftSideMenu->getLayout()) leftSideMenu->updateLayout();
 		btn->setID("attempts-sum-button"_spr);
 
+		m_fields->m_btn = btn;
+
+		this->schedule(schedule_selector(MyLevelListLayer::attemptSumScheduler), .1f);
+
 		return true;
 	}
 	void onAttemptSum(CCObject* sender) {
 		if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) return;
 		findSumAndDisplay(m_list->m_listView->m_tableView->m_cellArray, ArrayType::LevelList, nullptr);
 	}
+	void attemptSumScheduler(float dt) {
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) return;
+		m_fields->m_time += dt;
+		if (m_fields->m_time < 1.f) return;
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
+		if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) { m_fields->m_time = 0.f; return; }
+		m_fields->m_time = 0.f;
+		findSumAndDisplay(m_list->m_listView->m_tableView->m_cellArray, ArrayType::LevelList, nullptr, true);
+		m_fields->m_btn->setEnabled(false);
+		m_fields->m_btn->setEnabled(true);
+	}
 };
 
 class $modify(MyGauntletLayer, GauntletLayer) {
-	static void onModify(auto& self) {
-		(void) self.setHookPriorityAfterPost("GauntletLayer::init", "jacob375.gauntletlevelvault");
-	}
+	struct Fields {
+		CCMenuItemSpriteExtra* m_btn = nullptr;
+		float m_time = 0.f;
+	};
+
 	bool init(GauntletType p0) {
 		if (!GauntletLayer::init(p0)) return false;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
@@ -274,10 +324,25 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		if (exitMenu->getLayout()) exitMenu->updateLayout();
 		btn->setID("attempts-sum-button"_spr);
 
+		m_fields->m_btn = btn;
+
+		this->schedule(schedule_selector(MyGauntletLayer::attemptSumScheduler), .1f);
+
 		return true;
 	}
 	void onAttemptSum(CCObject* sender) {
 		if (m_levels) findSumAndDisplay(m_levels, ArrayType::Gauntlet, nullptr);
+	}
+	void attemptSumScheduler(float dt) {
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) return;
+		m_fields->m_time += dt;
+		if (m_fields->m_time < 1.f) return;
+		if (CCScene::get() && CCScene::get()->getChildByTag(20260301) && CCScene::get()->getChildByTag(20260301)->getUserObject("advanced-sum-popup"_spr)) { m_fields->m_time = 0.f; return; }
+		if (!m_levels) { m_fields->m_time = 0.f; return; }
+		m_fields->m_time = 0.f;
+		findSumAndDisplay(m_levels, ArrayType::Gauntlet, nullptr, true);
+		m_fields->m_btn->setEnabled(false);
+		m_fields->m_btn->setEnabled(true);
 	}
 };
 
@@ -285,12 +350,23 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 
 #define MODIFY_GLOBED_THREE_LIST_LAYER(ClassName)\
 	struct Fields {\
+		CCMenuItemSpriteExtra* m_btn = nullptr;\
 		CCNode* m_danksGJListLayerLevls {};\
+		float m_time = 0.f;\
 	};\
 	void onAttemptSum(CCObject* sender) {\
 		auto fields = m_fields.self();\
 		if (!fields || !fields->m_danksGJListLayerLevls || !fields->m_danksGJListLayerLevls->getChildren()) return;\
 		findSumAndDisplay(fields->m_danksGJListLayerLevls->getChildren(), ArrayType::GlobedThree, nullptr);\
+	}\
+	void attemptSumScheduler(float dt) {\
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) return;\
+		m_fields->m_time += dt;\
+		if (m_fields->m_time < 1.f) return;\
+		if (!m_fields->m_danksGJListLayerLevls || !m_fields->m_danksGJListLayerLevls->getChildren()) return;\
+		findSumAndDisplay(m_fields->m_danksGJListLayerLevls->getChildren(), ArrayType::GlobedThree, nullptr, true);\
+		m_fields->m_btn->setEnabled(false);\
+		m_fields->m_btn->setEnabled(true);\
 	}\
 	void modify() {\
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return;\
@@ -318,6 +394,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		btn->setPosition({0.f, 0.f});\
 		btn->setID("attempts-sum-button"_spr);\
 		newMenu->setID("attempts-sum-menu"_spr);\
+		this->schedule(schedule_selector(ClassName::attemptSumScheduler), .1f);\
 	}
 
 class $nodeModify(MyGlobedThreeLevelListLayer, globed::LevelListLayer) {
@@ -330,13 +407,26 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 
 #define MODIFY_GLOBED_LIST_LAYER(ClassName)\
 	struct Fields {\
+		CCMenuItemSpriteExtra* m_btn = nullptr;\
 		GJListLayer* m_danksGJListLayerLevls {};\
+		float m_time = 0.f;\
 	};\
 	void onAttemptSum(CCObject* sender) {\
 		auto fields = m_fields.self();\
 		if (!fields || !fields->m_danksGJListLayerLevls) return;\
 		if (!fields->m_danksGJListLayerLevls->m_listView || !fields->m_danksGJListLayerLevls->m_listView->m_tableView || !fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray) return;\
 		findSumAndDisplay(fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray, ArrayType::Globed, nullptr);\
+	}\
+	void attemptSumScheduler(float dt) {\
+		if (!m_fields->m_btn || !m_fields->m_btn->isSelected()) { m_fields->m_time = 0.f; return; }\
+		m_fields->m_time += dt;\
+		if (m_fields->m_time < 1.f) return;\
+		if (!m_fields->m_danksGJListLayerLevls) { m_fields->m_time = 0.f; return; }\
+		if (!m_fields->m_danksGJListLayerLevls->m_listView || !m_fields->m_danksGJListLayerLevls->m_listView->m_tableView || !m_fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray) { m_fields->m_time = 0.f; return; }\
+		findSumAndDisplay(fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray, ArrayType::Globed, nullptr, true);\
+		m_fields->m_time = 0.f;\
+		m_fields->m_btn->setEnabled(false);\
+		m_fields->m_btn->setEnabled(true);\
 	}\
 	void modify() {\
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return;\
@@ -364,6 +454,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		newMenu->addChild(btn);\
 		btn->setPosition({0.f, 0.f});\
 		btn->setID("attempts-sum-button"_spr);\
+		this->schedule(schedule_selector(ClassName::attemptSumScheduler), .1f);\
 	}
 
 class $nodeModify(MyGlobedLevelListLayer, GlobedLevelListLayer) {
