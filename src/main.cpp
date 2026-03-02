@@ -19,8 +19,8 @@ enum class ArrayType {
 };
 
 void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjso) {
-	if (!Mod::get()->getSettingValue<bool>("enabled")) return log::info("line 14");
-	if (!array || (type == ArrayType::LevelBrowser && !gjso)) return log::info("line 15");
+	if (!Mod::get()->getSettingValue<bool>("enabled")) return log::info("mod softtogle is off");
+	if (!array || (type == ArrayType::LevelBrowser && !gjso)) return log::info("no array or search object");
 	if (CCScene::get() && CCScene::get()->getChildByID("ungeil.higher_or_lower/HLLayer")) {
 		// prevent cheating, i guess
 		FLAlertLayer* aler = FLAlertLayer::create("SIKE!", "You're not getting any hints from here, bucko.", "I Understand");
@@ -30,9 +30,9 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 	}
 
 	CCObject* firstObject = array->objectAtIndex(0);
-	if ((type == ArrayType::LevelList || type == ArrayType::Globed) && !typeinfo_cast<LevelCell*>(firstObject)) return log::info("line 27");
-	if ((type == ArrayType::LevelBrowser || type == ArrayType::Gauntlet) && !typeinfo_cast<GJGameLevel*>(firstObject)) return log::info("line 28");
-	if (type == ArrayType::GlobedThree && !typeinfo_cast<cue::ListCell*>(firstObject)) return log::info("line 29");
+	if ((type == ArrayType::LevelList || type == ArrayType::Globed) && !typeinfo_cast<LevelCell*>(firstObject)) return log::info("first object of provided array was not a valid list cell");
+	if ((type == ArrayType::LevelBrowser || type == ArrayType::Gauntlet) && !typeinfo_cast<GJGameLevel*>(firstObject)) return log::info("first object of provided array was not a valid gjgamelevel");
+	if (type == ArrayType::GlobedThree && !typeinfo_cast<cue::ListCell*>(firstObject)) return log::info("first object of provided array was not a valid level cell");
 
 	int attempts = 0, jumps = 0, objects = 0, clicks = 0, stars = 0, moons = 0, orbs = 0, awardedStars = 0, awardedMoons = 0, minTimestamps = 0, timestamps = 0, maxTimestamps = 0, completed = 0, levels = 0;
 	bool foundXL = false;
@@ -191,8 +191,8 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		CCMenu* newMenu = CCMenu::create();
 		newMenu->ignoreAnchorPointForPosition(false);
-		newMenu->setPosition(CCScene::get()->getContentSize() / 2.f);
-		newMenu->setContentSize(CCScene::get()->getContentSize());
+		newMenu->setPosition({topBorder->getPositionX() - 103.f, topBorder->getPositionY() + 47.f});
+		newMenu->setContentSize({0.f, 0.f});
 		this->addChild(newMenu);
 		newMenu->setID("attempts-sum-menu"_spr);
 
@@ -200,7 +200,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		infoBtn->setScale(.5f);
 		CCMenuItemSpriteExtra* btn = CCMenuItemSpriteExtra::create(infoBtn, this, menu_selector(MyLevelBrowserLayer::onAttemptSum));
 		newMenu->addChild(btn);
-		btn->setPosition({topBorder->getPositionX() - 103.f, topBorder->getPositionY() + 47.f});
+		btn->setPosition({0.f, 0.f});
 		btn->setID("attempts-sum-button"_spr);
 
 		return true;
@@ -211,10 +211,18 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		CCNode* fooBar = this->getChildByID("attempts-sum-menu"_spr);
 		if (!fooBar) return;
-		if (!typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0))) return fooBar->setVisible(false);
-		if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) return fooBar->setVisible(false);
-		if (m_list->m_listView->m_tableView->m_cellArray->count() < 1) return fooBar->setVisible(false);
-		fooBar->setVisible(true);
+		if (!typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0))) fooBar->setVisible(false);
+		else if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) fooBar->setVisible(false);
+		else if (m_list->m_listView->m_tableView->m_cellArray->count() < 1) fooBar->setVisible(false);
+		else fooBar->setVisible(true);
+
+		auto fooBarButton = fooBar->getChildByType<CCMenuItemSpriteExtra>(0);
+		if (fooBarButton) {
+			fooBarButton->setVisible(fooBar->isVisible());
+			fooBarButton->setEnabled(fooBar->isVisible());
+		}
+
+		if (!fooBar->isVisible()) return;
 
 		fooBar->setZOrder(fooBar->getZOrder() + 1);
 		fooBar->setZOrder(fooBar->getZOrder() - 1);
@@ -293,19 +301,21 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		CCNode* danksGJListLayerLevls = this->querySelector("dankmeme.globed2/level-list > ScrollLayer > content-layer");\
 		if (!danksGJListLayerLevls) return;\
 		fields->m_danksGJListLayerLevls = danksGJListLayerLevls;\
+		CCNode* topBorder = this->querySelector("dankmeme.globed2/level-list > top-border");\
+		if (!topBorder) return;\
 		CCSprite* infoBtn = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");\
 		if (!infoBtn) return;\
 		infoBtn->setScale(.5f);\
 		CCMenuItemSpriteExtra* btn = CCMenuItemSpriteExtra::create(infoBtn, this, menu_selector(ClassName::onAttemptSum));\
 		if (!btn) return;\
 		CCMenu* newMenu = CCMenu::create();\
-		newMenu->setContentSize(globedPageMenu->getContentSize());\
+		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
-		newMenu->setPosition({0.f, 0.f});\
+		newMenu->setPosition({topBorder->getPositionX() - 104.f, topBorder->getPositionY() + 52.f});\
 		newMenu->addChild(btn);\
 		this->addChild(newMenu);\
-		btn->setPosition({75.f, 287.f});\
+		btn->setPosition({0.f, 0.f});\
 		btn->setID("attempts-sum-button"_spr);\
 		newMenu->setID("attempts-sum-menu"_spr);\
 	}
@@ -337,6 +347,8 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		CCNode* danksGJListLayerLevls = this->getChildByID("dankmeme.globed2/level-list");\
 		if (!danksGJListLayerLevls) return;\
 		fields->m_danksGJListLayerLevls = static_cast<GJListLayer*>(danksGJListLayerLevls);\
+		CCNode* topBorder = this->querySelector("dankmeme.globed2/level-list > top-border");\
+		if (!topBorder) return;\
 		CCSprite* infoBtn = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");\
 		if (!infoBtn) return;\
 		infoBtn->setScale(.5f);\
@@ -344,13 +356,13 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		if (!btn) return;\
 		CCMenu* newMenu = CCMenu::create();\
 		newMenu->setID("attempts-sum-menu"_spr);\
-		newMenu->setContentSize(globedPageMenu->getContentSize());\
+		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		this->addChild(newMenu);\
-		newMenu->setPosition({0.f, 0.f});\
+		newMenu->setPosition({topBorder->getPositionX() - 104.f, topBorder->getPositionY() + 52.f});\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
 		newMenu->addChild(btn);\
-		btn->setPosition({75.f, 287.f});\
+		btn->setPosition({0.f, 0.f});\
 		btn->setID("attempts-sum-button"_spr);\
 	}
 
