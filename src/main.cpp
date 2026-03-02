@@ -424,7 +424,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		if (m_fields->m_time < 1.f) return;\
 		if (!m_fields->m_danksGJListLayerLevls) { m_fields->m_time = 0.f; return; }\
 		if (!m_fields->m_danksGJListLayerLevls->m_listView || !m_fields->m_danksGJListLayerLevls->m_listView->m_tableView || !m_fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray) { m_fields->m_time = 0.f; return; }\
-		findSumAndDisplay(fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray, ArrayType::Globed, nullptr, true);\
+		findSumAndDisplay(m_fields->m_danksGJListLayerLevls->m_listView->m_tableView->m_cellArray, ArrayType::Globed, nullptr, true);\
 		m_fields->m_time = 0.f;\
 		m_fields->m_btn->setEnabled(false);\
 		m_fields->m_btn->setEnabled(true);\
