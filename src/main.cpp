@@ -206,7 +206,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		CCMenu* newMenu = CCMenu::create();
 		newMenu->ignoreAnchorPointForPosition(false);
-		newMenu->setPosition({CCScene::get()->getContentHeight() - 38.f, (CCScene::get()->getContentHeight() / 2.f) - (topBorder->getContentWidth() / 2.f) + 5.f});
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f});
 		newMenu->setContentSize({0.f, 0.f});
 		this->addChild(newMenu);
 		newMenu->setID("attempts-sum-menu"_spr);
@@ -391,7 +391,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
-		newMenu->setPosition({CCScene::get()->getContentHeight() - 38.f, (CCScene::get()->getContentHeight() / 2.f) - (topBorder->getContentWidth() / 2.f) + 5.f});\
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f});\
 		newMenu->addChild(btn);\
 		this->addChild(newMenu);\
 		btn->setPosition({0.f, 0.f});\
@@ -453,7 +453,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		this->addChild(newMenu);\
-		newMenu->setPosition({CCScene::get()->getContentHeight() - 38.f, (CCScene::get()->getContentHeight() / 2.f) - (topBorder->getContentWidth() / 2.f) + 5.f});\
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f});\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
 		newMenu->addChild(btn);\
 		fields->m_btn = btn;\
