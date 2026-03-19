@@ -412,7 +412,7 @@ class $nodeModify(MyGlobedThreeLevelListLayer, globed::LevelListLayer) {
 };
 
 class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
-	MODIFY_GLOBED_THREE_LIST_LAYER(MyGlobedThreeFeaturedListLayer, -11.f)
+	MODIFY_GLOBED_THREE_LIST_LAYER(MyGlobedThreeFeaturedListLayer, -9.f)
 };
 
 #define MODIFY_GLOBED_LIST_LAYER(ClassName)\
