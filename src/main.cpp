@@ -187,7 +187,7 @@ void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjs
 			timestampsString, warning
 		),
 		"Close", nullptr, 420.f,
-		false, 300.f, (6.f / 7.f));
+		false, 300.f, (67.f / 100.f));
 	alert->m_noElasticity = true;
 	alert->setTag(20260301);
 	alert->setUserObject("advanced-sum-popup"_spr, CCBool::create(true));
@@ -377,7 +377,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		m_fields->m_btn->unselected();\
 	}\
 	void modify() {\
-		if (!Mod::get()->getSettingValue<bool>("enabled")) return;\
+		if (!Mod::get()->getSettingValue<bool>("enabled") || !Mod::get()->getSettingValue<bool>("globed")) return;\
 		CCMenu* globedPageMenu = this->getChildByType<CCMenu>(-1);\
 		if (!globedPageMenu) return;\
 		auto fields = m_fields.self();\

@@ -18,6 +18,11 @@
 			"description": "Toggles the mod.",
 			"type": "bool",
 			"default": true
+		},
+		"globed": {
+			"name": "Show in Globed's Menus",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"dependencies": {
