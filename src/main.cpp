@@ -12,7 +12,7 @@ namespace cue {
 		// dummy declaration because dankmeme wants to use his own UI library
 		// and apparently never left a node ID for it??? despicable behavior.
 		// ok i wanna make it very clear that i meant that comment as a joke.
-	}
+	};
 }
 
 enum class ArrayType {
