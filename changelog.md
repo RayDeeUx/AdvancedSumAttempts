@@ -1,4 +1,6 @@
 # AdvancedSumAttempts Changelog
+## v1.0.4
+- Fix some more silly oversights with node retrivial in Globed's layers for Globed v2.0.0 betas.
 ## v1.0.3
 - Fix positioning issues.
 - Fix a silly oversight preventing press-and-hold functionality from working on Globed's layers.

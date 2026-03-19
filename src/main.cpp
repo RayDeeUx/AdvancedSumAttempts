@@ -8,6 +8,10 @@ namespace cue {
 	class ListCell final : public CCNode {
 		// dummy declaration because dankmeme wants to use his own UI library
 	};
+	class ListBorder final : public CCNode {
+		// dummy declaration because dankmeme wants to use his own UI library
+		// and apparently never left a node ID for it??? despicable behavior.
+	}
 }
 
 enum class ArrayType {
@@ -381,6 +385,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		if (!danksGJListLayerLevls) return;\
 		fields->m_danksGJListLayerLevls = danksGJListLayerLevls;\
 		CCNode* topBorder = this->querySelector("dankmeme.globed2/level-list > top-border");\
+		if (!topBorder && this->getChildByID("dankmeme.globed2/level-list") && this->getChildByID("dankmeme.globed2/level-list")->getChildByType<cue::ListBorder>(0)) topBorder = this->getChildByID("dankmeme.globed2/level-list")->getChildByType<cue::ListBorder>(0)->getChildByType<CCSprite>(0);\
 		if (!topBorder) return;\
 		CCSprite* infoBtn = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");\
 		if (!infoBtn) return;\
