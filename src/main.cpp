@@ -326,8 +326,6 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		infoBtn->setScale(.6f);
 		CCMenuItemSpriteExtra* btn = CCMenuItemSpriteExtra::create(infoBtn, this, menu_selector(MyGauntletLayer::onAttemptSum));
 		exitMenu->addChild(btn);
-		btn->setZOrder(-1); // just below jacob's gauntlet integration button, but well above exit button itself
-		if (CCNode* fooBar = exitMenu->getChildByID("jacob375.gauntletlevelvault/gauntlet-levels")) fooBar->setZOrder(-1);
 		if (exitMenu->getLayout()) exitMenu->updateLayout();
 		btn->setID("attempts-sum-button"_spr);
 
