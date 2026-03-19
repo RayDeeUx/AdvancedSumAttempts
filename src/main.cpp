@@ -355,7 +355,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 
 #include <alphalaneous.alphas_geode_utils/include/ObjectModify.hpp>
 
-#define MODIFY_GLOBED_THREE_LIST_LAYER(ClassName)\
+#define MODIFY_GLOBED_THREE_LIST_LAYER(ClassName, yPosOffset)\
 	struct Fields {\
 		CCMenuItemSpriteExtra* m_btn = nullptr;\
 		CCNode* m_danksGJListLayerLevls {};\
@@ -397,7 +397,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
-		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f + 5.f});\
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f + 5.f + yPosOffset});\
 		newMenu->addChild(btn);\
 		this->addChild(newMenu);\
 		btn->setPosition({0.f, 0.f});\
@@ -408,11 +408,11 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 	}
 
 class $nodeModify(MyGlobedThreeLevelListLayer, globed::LevelListLayer) {
-	MODIFY_GLOBED_THREE_LIST_LAYER(MyGlobedThreeLevelListLayer)
+	MODIFY_GLOBED_THREE_LIST_LAYER(MyGlobedThreeLevelListLayer, 1.f)
 };
 
 class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
-	MODIFY_GLOBED_THREE_LIST_LAYER(MyGlobedThreeFeaturedListLayer)
+	MODIFY_GLOBED_THREE_LIST_LAYER(MyGlobedThreeFeaturedListLayer, -11.f)
 };
 
 #define MODIFY_GLOBED_LIST_LAYER(ClassName)\
