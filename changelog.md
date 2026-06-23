@@ -1,4 +1,6 @@
 # AdvancedSumAttempts Changelog
+## v1.0.5
+- Fix another easily preventible crash.
 ## v1.0.4
 - Added a toggle to disable/hide the button in Globed menus.
 - Adjusted font size in some summary popups.

@@ -26,6 +26,7 @@ enum class ArrayType {
 void findSumAndDisplay(CCArray* array, const ArrayType type, GJSearchObject* gjso, const bool calculateCompletedOnly = false) {
 	if (!Mod::get()->getSettingValue<bool>("enabled")) return log::info("mod softtogle is off");
 	if (!array || (type == ArrayType::LevelBrowser && !gjso)) return log::info("no array or search object");
+	if (array->count() < 1) return log::info("array is empty");
 	if (CCScene::get() && CCScene::get()->getChildByID("ungeil.higher_or_lower/HLLayer")) {
 		// prevent cheating, i guess
 		FLAlertLayer* aler = FLAlertLayer::create("SIKE!", "You're not getting any hints from here, bucko.", "I Understand");
@@ -204,6 +205,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		if (!LevelBrowserLayer::init(obj)) return false;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
 		if (static_cast<int>(obj->m_searchType) == 9 || static_cast<int>(obj->m_searchType) == 14 || static_cast<int>(obj->m_searchType) == 20 || static_cast<int>(obj->m_searchType) == 25 || static_cast<int>(obj->m_searchType) > 100) return true;
+		if (!m_levels || m_levels->count() < 1) return true;
 		if (m_levels && !typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0))) return true;
 
 		CCNode* topBorder = this->querySelector("GJListLayer > top-border");
@@ -235,6 +237,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		CCNode* fooBar = this->getChildByID("attempts-sum-menu"_spr);
 		if (!fooBar) return;
+		if (!m_levels || m_levels->count() < 1) return;
 		if (!typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0))) fooBar->setVisible(false);
 		else if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) fooBar->setVisible(false);
 		else if (m_list->m_listView->m_tableView->m_cellArray->count() < 1) fooBar->setVisible(false);
