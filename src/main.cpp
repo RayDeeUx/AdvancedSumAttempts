@@ -205,7 +205,6 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		if (!LevelBrowserLayer::init(obj)) return false;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
 		if (static_cast<int>(obj->m_searchType) == 9 || static_cast<int>(obj->m_searchType) == 14 || static_cast<int>(obj->m_searchType) == 20 || static_cast<int>(obj->m_searchType) == 25 || static_cast<int>(obj->m_searchType) > 100) return true;
-		if (!m_levels || m_levels->count() < 1) return true;
 		if (m_levels && !typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0))) return true;
 
 		CCNode* topBorder = this->querySelector("GJListLayer > top-border");
@@ -213,7 +212,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		CCMenu* newMenu = CCMenu::create();
 		newMenu->ignoreAnchorPointForPosition(false);
-		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f});
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, 320.f - 38.f});
 		newMenu->setContentSize({0.f, 0.f});
 		this->addChild(newMenu);
 		newMenu->setID("attempts-sum-menu"_spr);
@@ -237,8 +236,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 		CCNode* fooBar = this->getChildByID("attempts-sum-menu"_spr);
 		if (!fooBar) return;
-		if (!m_levels || m_levels->count() < 1) return;
-		if (!typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0))) fooBar->setVisible(false);
+		if (m_levels && (m_levels->count() < 1 || !typeinfo_cast<GJGameLevel*>(m_levels->objectAtIndex(0)))) fooBar->setVisible(false);
 		else if (!m_list || !m_list->m_listView || !m_list->m_listView->m_tableView || !m_list->m_listView->m_tableView->m_cellArray) fooBar->setVisible(false);
 		else if (m_list->m_listView->m_tableView->m_cellArray->count() < 1) fooBar->setVisible(false);
 		else fooBar->setVisible(true);
@@ -328,6 +326,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		CCSprite* infoBtn = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");
 		infoBtn->setScale(.6f);
 		CCMenuItemSpriteExtra* btn = CCMenuItemSpriteExtra::create(infoBtn, this, menu_selector(MyGauntletLayer::onAttemptSum));
+		btn->setZOrder(20260623);
 		exitMenu->addChild(btn);
 		if (exitMenu->getLayout()) exitMenu->updateLayout();
 		btn->setID("attempts-sum-button"_spr);
@@ -398,7 +397,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
-		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f + 5.f + yPosOffset});\
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, 320.f - 38.f + 5.f + yPosOffset});\
 		newMenu->addChild(btn);\
 		this->addChild(newMenu);\
 		btn->setPosition({0.f, 0.f});\
@@ -460,7 +459,7 @@ class $nodeModify(MyGlobedThreeFeaturedListLayer, globed::FeaturedListLayer) {
 		newMenu->setContentSize({0.f, 0.f});\
 		newMenu->ignoreAnchorPointForPosition(true);\
 		this->addChild(newMenu);\
-		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, CCScene::get()->getContentHeight() - 38.f + 5.f});\
+		newMenu->setPosition({(CCScene::get()->getContentWidth() / 2.f) - (topBorder->getContentWidth() / 2.f) + 16.f, 320.f - 38.f + 5.f});\
 		newMenu->setZOrder(globedPageMenu->getZOrder() + 2);\
 		newMenu->addChild(btn);\
 		fields->m_btn = btn;\
