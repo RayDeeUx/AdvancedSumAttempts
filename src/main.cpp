@@ -326,7 +326,7 @@ class $modify(MyGauntletLayer, GauntletLayer) {
 		CCSprite* infoBtn = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");
 		infoBtn->setScale(.6f);
 		CCMenuItemSpriteExtra* btn = CCMenuItemSpriteExtra::create(infoBtn, this, menu_selector(MyGauntletLayer::onAttemptSum));
-		btn->setZOrder(20260623);
+		btn->setZOrder(-20260623);
 		exitMenu->addChild(btn);
 		if (exitMenu->getLayout()) exitMenu->updateLayout();
 		btn->setID("attempts-sum-button"_spr);
