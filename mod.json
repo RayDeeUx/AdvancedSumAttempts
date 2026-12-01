@@ -1,14 +1,14 @@
 {
-	"geode": "5.7.1",
+	"geode": "6.0.0",
 	"gd": {
-		"win": "2.2081",
-		"mac": "2.2081",
-		"ios": "2.2081",
-		"android": "2.2081"
+		"win": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091",
+		"android": "2.2091"
 	},
 	"id": "raydeeux.advancedsumattempts",
 	"name": "AdvancedSumAttempts",
-	"version": "v1.0.5",
+	"version": "v1.0.6",
 	"developer": "RayDeeUx",
 	"description": "Show total attempts counts for levels shown on screen, including gauntlets and level lists.",
 	"repository": "https://github.com/RayDeeUx/AdvancedSumAttempts",

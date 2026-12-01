@@ -1,4 +1,6 @@
 # AdvancedSumAttempts Changelog
+## v1.0.6
+- 2.2091 as a game update was a net negative.
 ## v1.0.5
 - Fix another easily preventible crash.
 ## v1.0.4
