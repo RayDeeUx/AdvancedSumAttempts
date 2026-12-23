@@ -11,7 +11,7 @@
 	"version": "v1.0.6",
 	"developer": "RayDeeUx",
 	"description": "Show total attempts counts for levels shown on screen, including gauntlets and level lists.",
-	"repository": "https://github.com/RayDeeUx/AdvancedSumAttempts",
+	"repository": "https://codeberg.org/RayDeeUx/AdvancedSumAttempts",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
